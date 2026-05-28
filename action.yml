@@ -1,0 +1,25 @@
+name: 'Yosedie Greeting Action'
+description: 'A custom GitHub Action that prints a beautiful greeting and system info in your runner logs.'
+author: 'yosedie'
+inputs:
+  who-to-greet:
+    description: 'The name of the user to greet'
+    required: false
+    default: 'awesome developer'
+branding:
+  icon: 'terminal'
+  color: 'purple'
+runs:
+  using: 'composite'
+  steps:
+    - name: Print Greeting
+      run: |
+        echo "================================================================"
+        echo "🚀 CUSTOM ACTION TRIGGERED SUCCESSFULLY!"
+        echo "================================================================"
+        echo "  👋 Hello, ${{ inputs.who-to-greet }}!"
+        echo "  ⚡ This custom action is running live on a GitHub Runner."
+        echo "  🧠 Built with passion by @yosedie."
+        echo "  🌐 Check out my portfolio: https://yosedie.github.io"
+        echo "================================================================"
+      shell: bash
